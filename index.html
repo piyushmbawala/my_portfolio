@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>  Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== GLOBAL STYLES ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5dc; 
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ========== NAVBAR ========== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(245, 245, 220, 0.97);
+      border-bottom: 1px solid #e0d5c2;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #222;
+    }
+
+    .nav-logo span {
+      color: #d97706; /* warm accent */
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, #d97706, #ec4899);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ========== HERO SECTION ========== */
+    #home {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      padding: 3.5rem 0 4rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-tagline {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #6b7280;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #111827;
+    }
+
+    .hero-text h1 span {
+      background: linear-gradient(90deg, #d97706, #ec4899);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text h2 {
+      font-size: 1.1rem;
+      color: #4b5563;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-text p {
+      max-width: 540px;
+      font-size: 0.98rem;
+      color: #374151;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #d97706, #ec4899);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-outline {
+      border-color: #9ca3af;
+      background: #fff7e5;
+      color: #111827;
+    }
+
+    .btn-outline:hover {
+      border-color: #d97706;
+      background: #fef3c7;
+    }
+
+    .hero-photo-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+   .hero-photo {
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  border: 2px solid #e0d5c2;
+  padding: 0.3rem;
+  background: radial-gradient(circle at top, rgba(217, 119, 6, 0.12), transparent),
+              radial-gradient(circle at bottom, rgba(236, 72, 153, 0.18), transparent);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.hero-photo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.hero-photo-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 48%;
+  border-radius: 50%;
+}
+  
+
+
+    .hero-photo-inner span {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    /* ========== SECTIONS GENERAL ========== */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #111827;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 2rem;
+    }
+
+    /* ========== ABOUT ========== */
+   /* Education box */
+.education-card {
+  background: #ffffff;
+  border: 1px solid #e0d5c2;
+  border-radius: 1.4rem;
+  padding: 1.5rem 1.3rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+/* Title */
+.education-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  color: #111827;
+}
+
+/* Timeline list */
+.edu-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Each entry */
+.edu-timeline li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+/* Year */
+.edu-year {
+  font-weight: 600;
+  color: #d97706;
+  width: 60px;
+  flex-shrink: 0;
+}
+
+/* Details */
+.edu-details {
+  font-size: 0.92rem;
+  color: #374151;
+  line-height: 1.35rem;
+}
+
+
+ /* ========== SKILLS (vertical list — no hover) ========== */
+.skills-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  background: #ffffff;
+  border: 1px solid #e0d5c2;
+  border-radius: 1.2rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+.skills-box span {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 0.9rem;
+  background: #fff7e5;
+  border: 1px solid #e0d5c2;
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+
+    /* ========== PROJECTS ========== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.7rem;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border-radius: 1.2rem;
+      border: 1px solid #e0d5c2;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+    }
+
+/* Project image frame */
+.project-thumb {
+  height: 250px;                     /* box size for all images */
+  padding: 10px;
+  background: #fdf7e8;
+  border-bottom: 1px solid #f1e4cf;
+
+  display: flex;                     /* center image */
+  align-items: center;
+  justify-content: center;
+}
+
+/* Image inside the frame */
+.project-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;               /* show full image, no crop */
+  display: block;
+}
+
+
+
+
+
+    .project-content {
+      padding: 1.2rem 1.1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .project-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #111827;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: #374151;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .project-links a {
+      font-size: 0.8rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #e0d5c2;
+      color: #374151;
+      background: #fffdf5;
+    }
+
+    .project-links a:hover {
+      border-color: #d97706;
+      background: #fef3c7;
+    }
+    /* Hobbies card layout */
+.hobbies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.6rem;
+}
+
+/* Single hobby card */
+.hobby-card {
+  background: #ffffff;
+  border: 1px solid #e0d5c2;
+  border-radius: 1.2rem;
+  padding: 1rem 1.3rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #374151;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Hover effect same as projects */
+.hobby-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.12);
+}
+
+
+    /* ========== CONTACT ========== */
+    .contact-list {
+  list-style: none;
+  margin-top: 0.9rem;
+  padding: 0;
+}
+
+.contact-list li {
+  margin-bottom: 0.6rem;   /* Equal spacing for all contact items */
+  display: flex;
+  align-items: center;
+}
+
+.contact-list span {
+  margin-right: 0.45rem;
+  font-size: 1.05rem;
+}
+
+.contact-list a {
+  color: #374151;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact-list a:hover {
+  color: #d97706;
+}
+
+
+    /* ========== FOOTER ========== */
+    footer {
+      padding: 1.5rem 0 2rem;
+      font-size: 0.8rem;
+      color: #6b7280;
+      border-top: 1px solid #e0d5c2;
+      margin-top: 2rem;
+      background: rgba(245, 245, 220, 0.9);
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+
+      .hero-photo-wrapper {
+        order: -1;
+      }
+
+      .hero-photo {
+        width: 220px;
+        height: 220px;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none; /* simple mobile version */
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      section {
+        padding: 3rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========== HEADER / NAVBAR ========== -->
+  <header>
+    <div class="container nav">
+      <div class="nav-logo">
+      <p></p>Portfolio</p>
+      </div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section id="home">
+    <div class="container hero">
+      <div class="hero-text">
+        <h1>Hi, I'm <span>Piyush</span></h1>
+        <h2>Electronics Engineer</h2>
+        <p>
+          I am a motivated student who loves learning new skills. I enjoy working on projects and improving myself every day.
+          I am focused on learning, growing, and achieving my goals...
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-photo-wrapper">
+        <div class="hero-photo">
+          <div class="hero-photo-inner">
+           <img src="piyush.png" alt="Piyush Photo">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2> 
+
+      <div class="about-grid">
+        <div class="about-text">
+          <div class="about-intro-box">
+  <p><strong>Name:</strong> Piyush Raundal</p>
+  <p><strong>Currently based in:</strong> Pune, Maharashtra</p>
+  <p><strong>Profession:</strong> Electronics Engineering Student</p>
+</div>
+
+<div class="education-card">
+  <h3>Education</h3>
+  <ul class="edu-timeline">
+    <li>
+      <span class="edu-year">2021</span>
+      <div class="edu-details">
+        <strong>Delhi Public School, Nashik</strong><br>
+        Completed 10th – Grade: 9 CGPA
+      </div>
+    </li>
+    <li>
+      <span class="edu-year">2023</span>
+      <div class="edu-details">
+        <strong>Matoshri Junior College</strong><br>
+        Completed 12th – Grade: 7 CGPA
+      </div>
+    </li>
+    <li>
+      <span class="edu-year">2027</span>
+      <div class="edu-details">
+        <strong>MIT Academy of Engineering</strong><br>
+        Currently pursuing – Grade: 8 CGPA
+      </div>
+    </li>
+  </ul>
+</div>
+
+
+        
+      </div>
+    </div>
+  </section>
+
+ <!-- ========== SKILLS ========== -->
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-box">
+      <span>Sensor Interfacing</span>
+      <span>PCB Design & Circuit Prototyping</span>
+      <span>Arduino Uno interfacing</span>
+      <span>ESP8266 Interfacing</span>
+      <span>MQTT Communication Protocol</span>
+    </div>
+  </div>
+</section>
+
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-thumb">
+            <img src="soil.jpg" alt="Gesture recognition app screenshot">
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Smart Soil Monitoring</h3>
+            <p class="project-desc">
+              IoT-based system using NPK sensor and ESP8266 to measure soil nutrients and send data to the cloud
+              for monitoring and analysis.
+            </p>
+            <div class="project-meta">
+              <span>2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb">
+            <img src="major.png" alt="Gesture recognition app screenshot">
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">EEG-Based Schizophrenia Detection</h3>
+            <p class="project-desc">
+             Detecting schizophrenia through EEG brain-signal analysis to identify early indicators for faster and more accurate diagnosis.
+            </p>
+            <div class="project-meta">
+              <span>2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb">
+            <img src="arm.jpg" alt="Gesture recognition app screenshot">
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Gesture Recognition App</h3>
+            <p class="project-desc">
+              Hand-gesture recognition using OpenCV and MediaPipe for tracking hand landmarks and triggering actions.
+            </p>
+            <div class="project-meta">
+              <span>2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ========== HOBBIES ========== -->
+<section id="hobbies">
+  <div class="container">
+    <h2 class="section-title">Interests</h2>
+
+    <div class="hobbies-grid">
+  <div class="hobby-card">⚽ Playing Sports</div>
+  <div class="hobby-card">📦 Learning about Supply Chain Management</div>
+  <div class="hobby-card">🌍 Community Services</div>
+</div>
+
+  </div>
+</section>
+ <!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Contact</h2>
+
+    <div class="contact-info">
+      <p>Let’s connect! Open for projects, discussions, and networking.</p>
+
+      <ul class="contact-list">
+        <li><span>📧</span> raundalpiyush@gmail.com</li>
+        <li><span>📸</span> <a href="https://instagram.com/piyyushr" target="_blank">Instagram</a></li>
+        <li><span>📍</span> Pune, India</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> Piyush. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    // auto-update year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
